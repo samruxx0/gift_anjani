@@ -62,7 +62,6 @@
     to { transform: scale(1.15); opacity: 1; }
   }
 
-  /* Main box */
   .gift-box {
     position: relative;
     width: 180px;
@@ -76,17 +75,12 @@
     50% { transform: translateY(-18px) rotate(3deg); }
   }
 
-  /* Box Body (lower part) */
   .box-body {
     position: absolute;
     bottom: 0;
     width: 180px;
     height: 115px;
-    background: linear-gradient(135deg, 
-      #ff7eb3 0%, 
-      #ff5c93 25%, 
-      #d81b60 55%, 
-      #880e4f 100%);
+    background: linear-gradient(135deg, #ff7eb3 0%, #ff5c93 25%, #d81b60 55%, #880e4f 100%);
     border-radius: 8px;
     box-shadow: 
       inset -8px -8px 20px rgba(0, 0, 0, 0.35),
@@ -97,7 +91,6 @@
     z-index: 1;
   }
 
-  /* Shine on top-left */
   .box-body::before {
     content: '';
     position: absolute;
@@ -109,7 +102,6 @@
     pointer-events: none;
   }
 
-  /* Shadow on bottom-right */
   .box-body::after {
     content: '';
     position: absolute;
@@ -120,19 +112,13 @@
     pointer-events: none;
   }
 
-  /* Gold Ribbons */
   .ribbon-v {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
     width: 32px;
     height: 100%;
-    background: linear-gradient(90deg, 
-      #b8860b 0%, 
-      #ffd700 20%, 
-      #fff7b0 50%, 
-      #ffd700 80%, 
-      #b8860b 100%);
+    background: linear-gradient(90deg, #b8860b 0%, #ffd700 20%, #fff7b0 50%, #ffd700 80%, #b8860b 100%);
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
     z-index: 2;
   }
@@ -143,28 +129,18 @@
     transform: translateY(-50%);
     width: 100%;
     height: 32px;
-    background: linear-gradient(180deg, 
-      #b8860b 0%, 
-      #ffd700 20%, 
-      #fff7b0 50%, 
-      #ffd700 80%, 
-      #b8860b 100%);
+    background: linear-gradient(180deg, #b8860b 0%, #ffd700 20%, #fff7b0 50%, #ffd700 80%, #b8860b 100%);
     box-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
     z-index: 2;
   }
 
-  /* Lid */
   .box-lid {
     position: absolute;
     top: 5px;
     left: -8px;
     width: 196px;
     height: 50px;
-    background: linear-gradient(135deg, 
-      #ffb3d1 0%, 
-      #ff7eb3 30%, 
-      #ff5c93 60%, 
-      #c2185b 100%);
+    background: linear-gradient(135deg, #ffb3d1 0%, #ff7eb3 30%, #ff5c93 60%, #c2185b 100%);
     border-radius: 8px;
     box-shadow: 
       inset -4px -4px 12px rgba(0, 0, 0, 0.25),
@@ -191,16 +167,10 @@
     transform: translateX(-50%);
     width: 32px;
     height: 100%;
-    background: linear-gradient(90deg, 
-      #b8860b 0%, 
-      #ffd700 30%, 
-      #fff7b0 50%, 
-      #ffd700 70%, 
-      #b8860b 100%);
+    background: linear-gradient(90deg, #b8860b 0%, #ffd700 30%, #fff7b0 50%, #ffd700 70%, #b8860b 100%);
     box-shadow: 0 0 15px rgba(255, 215, 0, 0.8);
   }
 
-  /* Bow */
   .bow {
     position: absolute;
     top: -30px;
@@ -208,8 +178,7 @@
     transform: translateX(-50%);
     font-size: 60px;
     z-index: 4;
-    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)) 
-            drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)) drop-shadow(0 0 15px rgba(255, 215, 0, 0.6));
     line-height: 1;
     animation: bowBounce 2s ease-in-out infinite;
   }
@@ -219,7 +188,6 @@
     50% { transform: translateX(-50%) scale(1.1) rotate(5deg); }
   }
 
-  /* Sparkles around box */
   .box-sparkle {
     position: absolute;
     width: 6px;
@@ -257,9 +225,6 @@
     50% { opacity: 1; transform: scale(1.08); }
   }
 
-  /* ============================================================
-     OPEN ANIMATIONS
-     ============================================================ */
   @keyframes flyLid {
     0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
     40% { transform: translateY(-100px) rotate(-25deg) scale(1.1); opacity: 1; }
@@ -298,17 +263,9 @@
 
   #dedication > div { opacity: 0; will-change: opacity, transform; }
 
-  .has-gift-open #dedication .for {
-    animation: textLife 8s ease-in-out infinite;
-  }
-
-  .has-gift-open #dedication .name {
-    animation: textLife 8s ease-in-out 0s infinite, shimmer 5s linear 0s infinite;
-  }
-
-  .has-gift-open #dedication .sub {
-    animation: textLife 8s ease-in-out 0s infinite;
-  }
+  .has-gift-open #dedication .for { animation: textLife 8s ease-in-out infinite; }
+  .has-gift-open #dedication .name { animation: textLife 8s ease-in-out 0s infinite, shimmer 5s linear 0s infinite; }
+  .has-gift-open #dedication .sub { animation: textLife 8s ease-in-out 0s infinite; }
 
   #dedication .for {
     color: #ffd9e7; font-size: clamp(10px, 1.4vw, 14px);
@@ -378,7 +335,7 @@
 </head>
 <body>
 
-<!-- GIFT BOX (Premium Design) -->
+<!-- GIFT BOX -->
 <div id="gift-wrapper">
   <div class="gift-container" onclick="openGift()">
     <div class="gift-glow"></div>
@@ -412,7 +369,7 @@
 </div>
 
 <div id="hint">🖱️ Drag = ghumaao • Scroll = zoom • Tap = 🎆 pataka / 🌹 patta dekho</div>
-<div id="zoom-hint">🔍 Bahar aane ke liye background me tap karein</div>
+<div id="zoom-hint">🔍 Wapas jaane ke liye background me tap karein</div>
 
 <script type="importmap">
 {
@@ -588,7 +545,6 @@ function petalGeometry({ length = 1, width = 0.62, curl = 0.35, cup = 0.55, nu =
    ============================================================ */
 const rose = new THREE.Group();
 scene.add(rose);
-// Initially invisible & below view (for emerging effect)
 rose.scale.setScalar(0.01);
 rose.position.y = -4;
 rose.visible = false;
@@ -881,10 +837,13 @@ function zoomToPetal(hit) {
   isZoomedIn = true;
   isZooming = true;
   zoomHint.style.display = 'block';
+  
   const point = hit.point.clone();
   const center = new THREE.Vector3(0, 0.75, 0);
   const dir = new THREE.Vector3().subVectors(point, center).normalize();
-  targetCamPos.copy(point).add(dir.multiplyScalar(1.5));
+  
+  // Thoda aur paas (0.8) taaki detail clearly dikhe
+  targetCamPos.copy(point).add(dir.multiplyScalar(0.8));
   targetLookAt.copy(point);
 }
 
@@ -896,7 +855,7 @@ function resetCameraView() {
 }
 
 /* ============================================================
-   10. INTERACTION
+   10. INTERACTION (Fixed Tap Logic)
    ============================================================ */
 let tapStart = null;
 let tapPointerId = null;
@@ -920,11 +879,18 @@ renderer.domElement.addEventListener('pointerup', (e) => {
     raycaster.setFromCamera(pointer, camera);
     const intersects = raycaster.intersectObjects(petals, false);
 
-    if (isZoomedIn || isZooming) {
-      if (intersects.length === 0) resetCameraView();
+    if (intersects.length > 0) {
+      // Patte par tap kiya -> Zoom in (chahe pehle se zoomed ho, wapas zoom karega)
+      zoomToPetal(intersects[0]);
     } else {
-      if (intersects.length > 0) zoomToPetal(intersects[0]);
-      else launchRocket(e.clientX, e.clientY);
+      // Background par tap kiya
+      if (isZoomedIn || isZooming) {
+        // Agar pehle se zoomed in hai -> Reset
+        resetCameraView();
+      } else {
+        // Normal mode -> Pataka
+        launchRocket(e.clientX, e.clientY);
+      }
     }
   }
 
@@ -938,14 +904,13 @@ renderer.domElement.addEventListener('pointercancel', () => {
 });
 
 /* ============================================================
-   11. GIFT OPEN LOGIC + ROSE EMERGENCE + CELEBRATION
+   11. GIFT OPEN LOGIC
    ============================================================ */
 let isGiftOpen = false;
 let roseEmergenceProgress = 0;
 
 function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
 
-// 🎆 Celebration: 3.5 seconds tak dher saare patake
 function celebrate() {
   const duration = 3500;
   const startTime = performance.now();
@@ -954,13 +919,11 @@ function celebrate() {
     const elapsed = performance.now() - startTime;
     if (elapsed > duration) return;
 
-    // Random position se rocket launch
     launchRocket(
       window.innerWidth * (0.1 + Math.random() * 0.8),
       window.innerHeight * (0.75 + Math.random() * 0.2)
     );
 
-    // Kabhi kabhi double rocket ek saath
     if (Math.random() < 0.35) {
       setTimeout(() => {
         launchRocket(
@@ -992,40 +955,25 @@ window.openGift = function() {
 
   giftContainer.style.pointerEvents = 'none';
 
-  // Animations
   lid.style.animation = 'flyLid 1.4s forwards cubic-bezier(0.4, 0, 0.6, 1)';
   bow.style.animation = 'flyBow 1.4s forwards cubic-bezier(0.4, 0, 0.6, 1)';
   text.style.opacity = '0';
   text.style.transition = 'opacity 0.3s';
 
-  // Sparkles fade out
-  sparklesEls.forEach(el => {
-    el.style.animation = 'fadeSparkles 0.5s forwards';
-  });
+  sparklesEls.forEach(el => { el.style.animation = 'fadeSparkles 0.5s forwards'; });
 
-  // Box body fade out thodi der baad (taaki rose nikalta dikhe)
-  setTimeout(() => {
-    body.style.animation = 'fadeBoxBody 1.2s forwards ease-in';
-  }, 400);
+  setTimeout(() => { body.style.animation = 'fadeBoxBody 1.2s forwards ease-in'; }, 400);
 
-  // Gift wrapper hatao
   setTimeout(() => {
     giftWrapper.style.display = 'none';
     document.body.classList.add('has-gift-open');
   }, 1600);
 
-  // Canvas show karo
   canvas.style.opacity = '1';
 
-  // Rose visible & emerging start
-  setTimeout(() => {
-    rose.visible = true;
-  }, 200);
+  setTimeout(() => { rose.visible = true; }, 200);
 
-  // 🎆 Celebration fireworks for 3.5 seconds
-  setTimeout(() => {
-    celebrate();
-  }, 600);
+  setTimeout(() => { celebrate(); }, 600);
 };
 
 /* ============================================================
@@ -1037,20 +985,15 @@ function animate() {
   const dt = Math.min(clock.getDelta(), 0.05);
   const t  = clock.getElapsedTime();
 
-  // ROSE EMERGENCE (from box)
   if (isGiftOpen) {
     if (roseEmergenceProgress < 1) {
       roseEmergenceProgress = Math.min(1, roseEmergenceProgress + dt / 1.6);
       const ease = easeOutCubic(roseEmergenceProgress);
 
-      // Rise from below + scale up
       rose.position.y = -4 + 4 * ease;
       rose.scale.setScalar(0.05 + 0.95 * ease);
-
-      // Slow spin as it emerges
       rose.rotation.y = roseEmergenceProgress * Math.PI * 1.5;
     } else {
-      // Full size, normal floating
       rose.scale.setScalar(1);
       if (!isZoomedIn) {
         rose.rotation.y += dt * 0.38;
@@ -1070,7 +1013,6 @@ function animate() {
     }
   }
 
-  // ZOOM ANIMATION
   if (isZooming) {
     controls.enabled = false;
     camera.position.lerp(targetCamPos, 0.1);
@@ -1088,7 +1030,6 @@ function animate() {
     controls.update();
   }
 
-  // Background effects
   glow.material.opacity = 0.45 + Math.sin(t * 1.2) * 0.12;
   const glowScale = 7 + Math.sin(t * 1.2) * 0.5;
   glow.scale.set(glowScale, glowScale, 1);
@@ -1114,9 +1055,6 @@ function animate() {
 }
 animate();
 
-/* ============================================================
-   13. RESIZE
-   ============================================================ */
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
