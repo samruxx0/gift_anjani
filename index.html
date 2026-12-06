@@ -1,1 +1,710 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Rose + Fireworks for Anjani Roy (Nandani) 🌹🎆</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, #2c1030 0%, #150718 55%, #05020a 100%);
+    touch-action: none;
+  }
+
+  canvas { display: block; }
+
+  /* ============================================================
+     DEDICATION TEXT — APPEAR → FADE OUT → APPEAR ... LOOP
+     ============================================================ */
+  #dedication {
+    position: fixed;
+    top: 6vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+    font-family: Georgia, 'Times New Roman', serif;
+    width: 90%;
+  }
+
+  #dedication > div {
+    opacity: 0;
+    will-change: opacity, transform;
+  }
+
+  /* --- "For" --- */
+  #dedication .for {
+    color: #ffd9e7;
+    font-size: clamp(10px, 1.4vw, 14px);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+    animation: textLife 8s ease-in-out infinite;
+  }
+
+  /* --- "Anjani Roy (Nandani)" --- */
+  #dedication .name {
+    display: inline-block;
+    margin-top: 5px;
+    font-size: clamp(26px, 5.5vw, 52px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #ff9ec4, #fff, #ff5c93, #ffd3e4, #ff9ec4);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 80, 140, 0.55));
+    animation:
+      textLife 8s ease-in-out 0s infinite,
+      shimmer  5s linear       0s infinite;
+  }
+
+  /* --- "🌹 with love 🌹" --- */
+  #dedication .sub {
+    color: #ffb8d1;
+    font-size: clamp(10px, 1.6vw, 13px);
+    letter-spacing: 4px;
+    margin-top: 10px;
+    animation: textLife 8s ease-in-out 0s infinite;
+  }
+
+  /* --- KEYFRAMES --- */
+  @keyframes textLife {
+    0%   { opacity: 0; transform: translateY(24px) scale(0.9); }
+    12%  { opacity: 1; transform: translateY(0)    scale(1);   }
+    30%  {              transform: translateY(-4px) scale(1.02); }
+    48%  {              transform: translateY(0)    scale(1);   }
+    66%  {              transform: translateY(-4px) scale(1.02); }
+    85%  { opacity: 1; transform: translateY(0)    scale(1);   }
+    100% { opacity: 0; transform: translateY(-20px) scale(0.95); }
+  }
+
+  @keyframes shimmer {
+    0%   { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  #hint {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    text-align: center;
+    color: #f7c9da;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    opacity: 0.65;
+    pointer-events: none;
+    user-select: none;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<div id="dedication">
+  <div class="for">For</div>
+  <div class="name">Anjani Roy (Nandani)</div>
+  <div class="sub">🌹 with love 🌹</div>
+</div>
+
+<div id="hint">🖱️ Drag = ghumaao • Scroll = cursor-zoom • Tap = 🎆 pataka</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ============================================================
+   1. SCENE / CAMERA / RENDERER
+   ============================================================ */
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+  45, window.innerWidth / window.innerHeight, 0.1, 200
+);
+camera.position.set(0, 1.35, 6.5);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+document.body.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping      = true;
+controls.dampingFactor      = 0.08;
+controls.target.set(0, 0.15, 0);
+controls.zoomToCursor       = true;
+controls.screenSpacePanning = true;
+controls.minDistance        = 1.2;
+controls.maxDistance        = 18;
+controls.minPolarAngle      = 0.15;
+controls.maxPolarAngle      = Math.PI * 0.92;
+controls.zoomSpeed          = 1.0;
+controls.rotateSpeed        = 0.9;
+controls.touches = {
+  ONE: THREE.TOUCH.ROTATE,
+  TWO: THREE.TOUCH.DOLLY_PAN
+};
+
+/* ============================================================
+   2. LIGHTS
+   ============================================================ */
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+
+const keyLight = new THREE.DirectionalLight(0xfff0f5, 2.4);
+keyLight.position.set(5, 8, 6);
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x8fb0ff, 1.1);
+fillLight.position.set(-7, 3, -5);
+scene.add(fillLight);
+
+const rimLight = new THREE.PointLight(0xff4d7a, 22, 30);
+rimLight.position.set(0, -1.5, 5);
+scene.add(rimLight);
+
+const topGlow = new THREE.PointLight(0xffd0e0, 12, 20);
+topGlow.position.set(0, 5, 0);
+scene.add(topGlow);
+
+/* ============================================================
+   3. PETAL GEOMETRY
+   ============================================================ */
+function petalGeometry({
+  length = 1, width = 0.62, curl = 0.35, cup = 0.55,
+  nu = 18, nv = 16
+} = {}) {
+
+  const positions = [], uvs = [], indices = [];
+
+  for (let i = 0; i <= nu; i++) {
+    const u = i / nu;
+    const profile = Math.pow(Math.sin(Math.PI * Math.pow(u, 0.8)), 0.65);
+    const halfW = width * (profile * 0.96 + 0.04);
+
+    for (let j = 0; j <= nv; j++) {
+      const v = (j / nv) * 2 - 1;
+      const x = v * halfW;
+      const z = length * u;
+      const y = curl * length * u * u + cup * x * x;
+
+      positions.push(x, y, z);
+      uvs.push(j / nv, u);
+    }
+  }
+
+  for (let i = 0; i < nu; i++) {
+    for (let j = 0; j < nv; j++) {
+      const a = i * (nv + 1) + j;
+      const b = a + 1;
+      const c = a + (nv + 1);
+      const d = c + 1;
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv',       new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  return geo;
+}
+
+/* ============================================================
+   4. ROSE
+   ============================================================ */
+const rose = new THREE.Group();
+scene.add(rose);
+
+const head = new THREE.Group();
+head.position.y = 0.75;
+rose.add(head);
+
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+const PETAL_COUNT  = 26;
+
+const COL_INNER = new THREE.Color('#5c0518');
+const COL_MID   = new THREE.Color('#b81539');
+const COL_OUTER = new THREE.Color('#f06a92');
+
+const petals = [];
+
+for (let i = 0; i < PETAL_COUNT; i++) {
+  const t = i / (PETAL_COUNT - 1);
+
+  const geo = petalGeometry({
+    length: 1,
+    width: 0.68 - 0.12 * t,
+    curl : THREE.MathUtils.lerp(0.10, 0.55, t),
+    cup  : THREE.MathUtils.lerp(0.95, 0.28, t)
+  });
+
+  const col = new THREE.Color();
+  if (t < 0.5) col.lerpColors(COL_INNER, COL_MID,   t / 0.5);
+  else         col.lerpColors(COL_MID,   COL_OUTER, (t - 0.5) / 0.5);
+
+  const mat = new THREE.MeshStandardMaterial({
+    color: col, roughness: 0.62, metalness: 0.0, side: THREE.DoubleSide
+  });
+
+  const petal = new THREE.Mesh(geo, mat);
+
+  const scale  = 0.48 + 0.85 * Math.pow(t, 0.8);
+  const tilt   = THREE.MathUtils.lerp(1.52, 0.80, Math.pow(t, 0.8));
+  const yBase  = 0.60 * Math.pow(1 - t, 1.3);
+  const radius = 0.015 + 0.26 * Math.pow(t, 1.5);
+
+  petal.scale.setScalar(scale);
+  petal.rotation.x = -tilt;
+  petal.position.set(0, yBase, radius);
+
+  petal.userData.baseTilt  = tilt;
+  petal.userData.baseScale = scale;
+  petal.userData.phase     = i * 0.45;
+
+  petals.push(petal);
+
+  const pivot = new THREE.Group();
+  pivot.rotation.y = i * GOLDEN_ANGLE;
+  pivot.add(petal);
+  head.add(pivot);
+}
+
+const bud = new THREE.Mesh(
+  new THREE.ConeGeometry(0.12, 0.36, 20),
+  new THREE.MeshStandardMaterial({ color: 0x4a0313, roughness: 0.9 })
+);
+bud.position.y = 0.56;
+head.add(bud);
+
+const sepalMat = new THREE.MeshStandardMaterial({
+  color: 0x2d6b34, roughness: 0.88, side: THREE.DoubleSide
+});
+
+for (let i = 0; i < 5; i++) {
+  const g = petalGeometry({ length: 1, width: 0.24, curl: -0.12, cup: 0.25 });
+  const m = new THREE.Mesh(g, sepalMat);
+  m.scale.setScalar(0.6);
+  m.rotation.x = 0.72;
+  m.position.set(0, 0.04, 0.07);
+
+  const p = new THREE.Group();
+  p.rotation.y = (i / 5) * Math.PI * 2 + 0.45;
+  p.add(m);
+  head.add(p);
+}
+
+/* ============================================================
+   5. STEM + LEAVES
+   ============================================================ */
+const stemMat = new THREE.MeshStandardMaterial({ color: 0x2e6b33, roughness: 0.92 });
+
+const stem = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.055, 0.085, 2.6, 16, 1), stemMat
+);
+stem.position.y = -0.55;
+rose.add(stem);
+
+const leafMat = new THREE.MeshStandardMaterial({
+  color: 0x367a3d, roughness: 0.85, side: THREE.DoubleSide
+});
+
+function addLeaf(y, angleY, size, lift) {
+  const g = petalGeometry({ length: 1, width: 0.46, curl: 0.22, cup: 0.18 });
+  const m = new THREE.Mesh(g, leafMat);
+  m.scale.setScalar(size);
+  m.rotation.x = -lift;
+  m.position.set(0, 0, 0.02);
+
+  const p = new THREE.Group();
+  p.position.y = y;
+  p.rotation.y = angleY;
+  p.add(m);
+  rose.add(p);
+}
+
+addLeaf(-0.55, 0.7, 0.85, 0.30);
+addLeaf(-1.35, 3.6, 0.70, 0.35);
+
+/* ============================================================
+   6. GLOW HALO
+   ============================================================ */
+function makeGlowTexture() {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const gradient = ctx.createRadialGradient(
+    size / 2, size / 2, 0,
+    size / 2, size / 2, size / 2
+  );
+  gradient.addColorStop(0,    'rgba(255,120,170,0.9)');
+  gradient.addColorStop(0.35, 'rgba(255,60,130,0.45)');
+  gradient.addColorStop(1,    'rgba(255,0,80,0)');
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, size, size);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const glow = new THREE.Sprite(
+  new THREE.SpriteMaterial({
+    map: makeGlowTexture(),
+    color: 0xff6aa8,
+    transparent: true,
+    opacity: 0.55,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false
+  })
+);
+glow.position.set(0, 0.6, -1.5);
+glow.scale.set(7, 7, 1);
+scene.add(glow);
+
+/* ============================================================
+   7. SPARKLES
+   ============================================================ */
+function createSparkles(count) {
+  const positions = new Float32Array(count * 3);
+
+  for (let i = 0; i < count; i++) {
+    const radius = 1.2 + Math.random() * 2.8;
+    const angle  = Math.random() * Math.PI * 2;
+    const y      = -1.0 + Math.random() * 4.0;
+
+    positions[i * 3]     = Math.cos(angle) * radius;
+    positions[i * 3 + 1] = y;
+    positions[i * 3 + 2] = Math.sin(angle) * radius;
+  }
+
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+  const mat = new THREE.PointsMaterial({
+    color: 0xffd6e8, size: 0.055, transparent: true, opacity: 0.85,
+    blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true
+  });
+
+  return new THREE.Points(geo, mat);
+}
+
+const sparkles = createSparkles(240);
+scene.add(sparkles);
+
+/* ============================================================
+   8. FLOATING HEARTS
+   ============================================================ */
+function makeHeartTexture() {
+  const size = 128;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  ctx.fillStyle = '#ff6fa5';
+  ctx.beginPath();
+  ctx.moveTo(64, 112);
+  ctx.bezierCurveTo(8, 72, 16, 16, 64, 44);
+  ctx.bezierCurveTo(112, 16, 120, 72, 64, 112);
+  ctx.closePath();
+  ctx.fill();
+
+  const grad = ctx.createRadialGradient(50, 45, 2, 50, 45, 40);
+  grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const heartTexture = makeHeartTexture();
+const hearts = [];
+
+for (let i = 0; i < 16; i++) {
+  const mat = new THREE.SpriteMaterial({
+    map: heartTexture, color: 0xffffff, transparent: true,
+    opacity: 0.8, depthWrite: false
+  });
+  const sprite = new THREE.Sprite(mat);
+
+  const angle     = Math.random() * Math.PI * 2;
+  const radius    = 1.1 + Math.random() * 2.0;
+  const baseScale = 0.12 + Math.random() * 0.16;
+
+  sprite.position.set(
+    Math.cos(angle) * radius,
+    -1.4 + Math.random() * 4.5,
+    Math.sin(angle) * radius
+  );
+  sprite.scale.set(baseScale, baseScale, 1);
+
+  sprite.userData = {
+    speed: 0.25 + Math.random() * 0.35,
+    radius, angle, baseScale
+  };
+
+  scene.add(sprite);
+  hearts.push(sprite);
+}
+
+/* ============================================================
+   9. 🔥 FIREWORK CANVAS OVERLAY (2D) — TAP → ROCKET → BURST
+   ============================================================ */
+const fwCanvas = document.createElement('canvas');
+fwCanvas.style.cssText =
+  'position:fixed;inset:0;pointer-events:none;z-index:5;';
+document.body.appendChild(fwCanvas);
+const fctx = fwCanvas.getContext('2d');
+
+let FW_W = 0, FW_H = 0, FW_DPR = 1;
+function resizeFw() {
+  FW_DPR = Math.min(window.devicePixelRatio || 1, 2);
+  FW_W = window.innerWidth;
+  FW_H = window.innerHeight;
+  fwCanvas.width  = FW_W * FW_DPR;
+  fwCanvas.height = FW_H * FW_DPR;
+  fwCanvas.style.width  = FW_W + 'px';
+  fwCanvas.style.height = FW_H + 'px';
+  fctx.setTransform(FW_DPR, 0, 0, FW_DPR, 0, 0);
+}
+resizeFw();
+
+/* --- Rocket & Particle data --- */
+const rockets   = [];
+const particles = [];
+
+const ROCKET_GRAVITY   = 520;   // px/s²
+const PARTICLE_GRAVITY = 320;   // px/s²
+const PARTICLE_DRAG    = 0.985;
+const PARTICLE_LIFE_DECAY = 0.55; // per second (life goes 1 → 0)
+
+function launchRocket(tapX, tapY) {
+  // Burst point ~ upper part of screen
+  const burstBand = FW_H * (0.14 + Math.random() * 0.16);
+  const targetY   = Math.max(40, Math.min(burstBand, tapY - 90));
+  const travel    = Math.max(70, tapY - targetY);
+  const v0        = Math.sqrt(2 * ROCKET_GRAVITY * travel); // apex at targetY
+
+  rockets.push({
+    x: tapX,
+    y: tapY,
+    vx: (Math.random() - 0.5) * 40,
+    vy: -v0,
+    targetY,
+    hue: Math.random() * 360,
+    trail: [],
+    exploded: false
+  });
+}
+
+function explode(x, y, hue) {
+  const count = 70 + Math.floor(Math.random() * 45);
+
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2 + Math.random() * 0.15;
+    const speed = 130 + Math.random() * 260;
+
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      hue: hue + (Math.random() - 0.5) * 45,
+      size: 1.4 + Math.random() * 1.8
+    });
+  }
+
+  // central flash
+  for (let i = 0; i < 14; i++) {
+    particles.push({
+      x, y,
+      vx: (Math.random() - 0.5) * 70,
+      vy: (Math.random() - 0.5) * 70,
+      life: 1,
+      hue: hue,
+      size: 2.5 + Math.random() * 2
+    });
+  }
+}
+
+function updateFw(dt) {
+  fctx.clearRect(0, 0, FW_W, FW_H);
+  fctx.globalCompositeOperation = 'lighter';
+
+  /* --- Rockets --- */
+  for (let i = rockets.length - 1; i >= 0; i--) {
+    const r = rockets[i];
+
+    r.vy += ROCKET_GRAVITY * dt;
+    r.x  += r.vx * dt;
+    r.y  += r.vy * dt;
+
+    r.trail.push({ x: r.x, y: r.y });
+    if (r.trail.length > 14) r.trail.shift();
+
+    // trail
+    for (let j = 0; j < r.trail.length; j++) {
+      const t = r.trail[j];
+      const a = (j + 1) / r.trail.length;
+      fctx.fillStyle = `hsla(${r.hue}, 100%, 70%, ${a * 0.85})`;
+      fctx.beginPath();
+      fctx.arc(t.x, t.y, 0.6 + a * 2.2, 0, Math.PI * 2);
+      fctx.fill();
+    }
+
+    // head
+    fctx.fillStyle = `hsl(${r.hue}, 100%, 88%)`;
+    fctx.beginPath();
+    fctx.arc(r.x, r.y, 2.6, 0, Math.PI * 2);
+    fctx.fill();
+
+    // explode at apex or target
+    if (r.vy >= 0 || r.y <= r.targetY) {
+      explode(r.x, r.y, r.hue);
+      rockets.splice(i, 1);
+    }
+  }
+
+  /* --- Particles --- */
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+
+    p.vy += PARTICLE_GRAVITY * dt;
+    p.vx *= PARTICLE_DRAG;
+    p.vy *= PARTICLE_DRAG;
+    p.x  += p.vx * dt;
+    p.y  += p.vy * dt;
+
+    p.life -= dt * PARTICLE_LIFE_DECAY;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+
+    fctx.fillStyle = `hsla(${p.hue}, 100%, 68%, ${p.life})`;
+    fctx.beginPath();
+    fctx.arc(p.x, p.y, p.size * p.life + 0.3, 0, Math.PI * 2);
+    fctx.fill();
+  }
+
+  fctx.globalCompositeOperation = 'source-over';
+}
+
+/* --- Tap detection (works alongside OrbitControls) --- */
+let tapStart = null;
+let tapPointerId = null;
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  tapStart = { x: e.clientX, y: e.clientY, t: performance.now() };
+  tapPointerId = e.pointerId;
+});
+
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!tapStart || e.pointerId !== tapPointerId) return;
+
+  const dx = e.clientX - tapStart.x;
+  const dy = e.clientY - tapStart.y;
+  const dist = Math.hypot(dx, dy);
+  const dur  = performance.now() - tapStart.t;
+
+  // quick tap + small movement => firework
+  if (dist < 8 && dur < 350) {
+    launchRocket(e.clientX, e.clientY);
+  }
+
+  tapStart = null;
+  tapPointerId = null;
+});
+
+renderer.domElement.addEventListener('pointercancel', () => {
+  tapStart = null;
+  tapPointerId = null;
+});
+
+/* ============================================================
+   10. ANIMATION LOOP
+   ============================================================ */
+const clock = new THREE.Clock();
+
+function animate() {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t  = clock.getElapsedTime();
+
+  /* Rose motion */
+  rose.rotation.y += dt * 0.38;
+  rose.position.y  = Math.sin(t * 0.9) * 0.045;
+  rose.rotation.z  = Math.sin(t * 0.6) * 0.015;
+  head.rotation.x  = Math.sin(t * 0.7) * 0.03;
+
+  petals.forEach((petal, i) => {
+    const breathe = Math.sin(t * 0.9 + petal.userData.phase) * 0.035;
+    petal.rotation.x = -(petal.userData.baseTilt + breathe);
+
+    const scaleFactor = 1 + Math.sin(t * 0.8 + i * 0.2) * 0.008;
+    petal.scale.setScalar(petal.userData.baseScale * scaleFactor);
+  });
+
+  glow.material.opacity = 0.45 + Math.sin(t * 1.2) * 0.12;
+  const glowScale = 7 + Math.sin(t * 1.2) * 0.5;
+  glow.scale.set(glowScale, glowScale, 1);
+
+  sparkles.rotation.y      += dt * 0.05;
+  sparkles.material.opacity = 0.65 + Math.sin(t * 2.3) * 0.25;
+
+  hearts.forEach((heart, i) => {
+    heart.position.y += heart.userData.speed * dt;
+    if (heart.position.y > 3.4) heart.position.y = -1.8;
+
+    heart.userData.angle += dt * 0.15;
+    heart.position.x = Math.cos(heart.userData.angle) * heart.userData.radius;
+    heart.position.z = Math.sin(heart.userData.angle) * heart.userData.radius;
+
+    const s = heart.userData.baseScale * (0.9 + 0.1 * Math.sin(t * 3 + i));
+    heart.scale.set(s, s, 1);
+    heart.material.opacity = 0.55 + 0.35 * Math.sin(t * 2.2 + i);
+  });
+
+  /* 🎆 Fireworks update */
+  updateFw(dt);
+
+  controls.update();
+  renderer.render(scene, camera);
+  requestAnimationFrame(animate);
+}
+animate();
+
+/* ============================================================
+   11. RESIZE
+   ============================================================ */
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  resizeFw();
+});
+</script>
+</body>
+</html>
